@@ -1,26 +1,24 @@
-import { useDispatch } from 'react-redux';
-import { deleteContact } from '../redux/contactsSlice';
-import PropTypes from 'prop-types';
+import { useDispatch } from "react-redux";
+import { deleteContact } from "../redux/contactsSlice";
 
-export default function Contact({ id, name, number }) {
+function Contact({ contact }) {
   const dispatch = useDispatch();
 
+  const handleDelete = () => {
+    dispatch(deleteContact(contact.id));
+  };
+
   return (
-    <div className="contact-wrapper">
-      <p className="contact-text">{name}: {number}</p>
-      <button
-        type="button"
-        className="delete-button"
-        onClick={() => dispatch(deleteContact(id))}
-      >
+    <li>
+      <p>
+        {contact.name}: {contact.number}
+      </p>
+
+      <button type="button" onClick={handleDelete}>
         Delete
       </button>
-    </div>
+    </li>
   );
 }
 
-Contact.propTypes = {
-  id: PropTypes.string.isRequired,
-  name: PropTypes.string.isRequired,
-  number: PropTypes.string.isRequired,
-};
+export default Contact;

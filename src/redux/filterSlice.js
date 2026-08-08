@@ -1,16 +1,15 @@
-import { createSlice } from '@reduxjs/toolkit';
-
-const filterInitialState = '';
+import { createSlice } from "@reduxjs/toolkit";
 
 const filterSlice = createSlice({
-  name: 'filter',
-  initialState: filterInitialState,
+  name: "filter",
+  initialState: "",
   reducers: {
-    setStatusFilter(state, action) {
+    changeFilter(state, action) {
       return action.payload;
     },
   },
 });
 
-export const { setStatusFilter } = filterSlice.actions;
-export const filterReducer = filterSlice.reducer;
+export const { changeFilter } = filterSlice.actions;
+
+export default filterSlice.reducer;

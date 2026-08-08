@@ -1,23 +1,18 @@
-import { useDispatch, useSelector } from 'react-redux';
-import { setStatusFilter } from '../redux/filterSlice';
+import { useDispatch, useSelector } from "react-redux";
+import { changeFilter } from "../redux/filterSlice";
 
-export default function Filter() {
+function Filter() {
   const dispatch = useDispatch();
   const filter = useSelector(state => state.filter);
 
-  const handleChange = e => {
-    dispatch(setStatusFilter(e.target.value));
-  };
-
   return (
-    <label className="filter-label">
-      Find contacts by name
-      <input
-        type="text"
-        value={filter}
-        onChange={handleChange}
-        className="filter-input"
-      />
-    </label>
+    <input
+      type="text"
+      placeholder="Find contacts by name"
+      value={filter}
+      onChange={e => dispatch(changeFilter(e.target.value))}
+    />
   );
 }
+
+export default Filter;
