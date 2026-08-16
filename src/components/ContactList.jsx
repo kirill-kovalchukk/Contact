@@ -1,9 +1,12 @@
 import { useSelector } from "react-redux";
 import Contact from "./Contact";
 
+import { selectContacts } from "../redux/contactsSelectors";
+import { selectFilter } from "../redux/filterSelectors";
+
 function ContactList() {
-  const contacts = useSelector(state => state.contacts.items);
-  const filter = useSelector(state => state.filter);
+  const contacts = useSelector(selectContacts);
+  const filter = useSelector(selectFilter);
 
   const visibleContacts = contacts.filter(contact =>
     contact.name.toLowerCase().includes(filter.toLowerCase())
