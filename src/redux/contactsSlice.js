@@ -1,6 +1,18 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import {
+  createAsyncThunk,
+  createEntityAdapter,
+  createSlice,
+} from "@reduxjs/toolkit";
 
-const BASE_URL = "https://6a77814e63e9caf860c39586.mockapi.io/api/v1/contacts";
+const BASE_URL =
+  "https://6a77814e63e9caf860c39586.mockapi.io/api/v1/contacts";
+
+const contactsAdapter = createEntityAdapter();
+
+const initialState = contactsAdapter.getInitialState({
+  isLoading: false,
+  error: null,
+});
 
 export const fetchContacts = createAsyncThunk(
   "contacts/fetchAll",
@@ -61,26 +73,25 @@ export const deleteContact = createAsyncThunk(
   }
 );
 
-const initialState = {
-  items: [],
-  isLoading: false,
-  error: null,
-};
-
 const contactsSlice = createSlice({
   name: "contacts",
   initialState,
+
   reducers: {},
+
   extraReducers: builder => {
     builder
       .addCase(fetchContacts.pending, state => {
         state.isLoading = true;
         state.error = null;
       })
+
       .addCase(fetchContacts.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.items = action.payload;
+
+        contactsAdapter.setAll(state, action.payload);
       })
+
       .addCase(fetchContacts.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload;
@@ -90,10 +101,13 @@ const contactsSlice = createSlice({
         state.isLoading = true;
         state.error = null;
       })
+
       .addCase(addContact.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.items.push(action.payload);
+
+        contactsAdapter.addOne(state, action.payload);
       })
+
       .addCase(addContact.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload;
@@ -103,13 +117,13 @@ const contactsSlice = createSlice({
         state.isLoading = true;
         state.error = null;
       })
+
       .addCase(deleteContact.fulfilled, (state, action) => {
         state.isLoading = false;
 
-        state.items = state.items.filter(
-          contact => contact.id !== action.payload
-        );
+        contactsAdapter.removeOne(state, action.payload);
       })
+
       .addCase(deleteContact.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload;
@@ -118,3 +132,7 @@ const contactsSlice = createSlice({
 });
 
 export default contactsSlice.reducer;
+
+export const contactsSelectors = contactsAdapter.getSelectors(
+  state => state.contacts
+);

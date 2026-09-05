@@ -1,6 +1,5 @@
 import { useSelector } from "react-redux";
 import Contact from "./Contact";
-
 import { selectContacts } from "../redux/contactsSelectors";
 import { selectFilter } from "../redux/filterSelectors";
 
