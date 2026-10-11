@@ -1,0 +1,23 @@
+
+.auth {
+  max-width: 400px;
+  margin: 70px auto;
+  padding: 30px;
+  background: #1e293b;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.auth input, .auth button {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #64748b;
+}
+
+.auth button {
+  background: #6366f1;
+  color: white;
+  cursor: pointer;
+}
